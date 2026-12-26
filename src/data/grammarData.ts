@@ -11,6 +11,8 @@ export const SEED_GRAMMAR_TOPICS: GrammarTopic[] = [
       'Na rua e em talk shows, quase ninguém pronuncia "going to" ou "want to" pausadamente. Essas reduções não são erros — são o ritmo natural do inglês falado.',
     keyPatterns: ['going to → gonna', 'want to → wanna', 'kind of → kinda', 'got to → gotta', 'you → ya'],
     status: 'estudando',
+    comicImage: '/comics/subway-en.jpg',
+    comicCaption: 'Encontro na saída do metrô: ritmo rápido e contrações naturais',
     examples: [
       {
         id: 'ex-en-c1',
@@ -182,6 +184,8 @@ export const SEED_GRAMMAR_TOPICS: GrammarTopic[] = [
       'Dizer "I want a coffee" pode soar seco em inglês. Usar "Can I grab..." ou "Could I get..." é o jeito educado e natural usado todo dia.',
     keyPatterns: ['Can I grab a...?', 'to go (US) / takeaway (UK)', "It's on me", 'For sure!'],
     status: 'estudando',
+    comicImage: '/comics/cafe-en.jpg',
+    comicCaption: 'Cafeteria de bairro em NYC: pedindo café de jeito leve e natural',
     examples: [
       {
         id: 'ex-en-ca1',
@@ -303,6 +307,8 @@ export const SEED_GRAMMAR_TOPICS: GrammarTopic[] = [
       'Na Espanha, "vosotros" é o plural informal do dia a dia. E em bares e cafeterias, o verbo "poner" substitui o "dar/trazer" em quase todo pedido.',
     keyPatterns: ['¿Qué os pongo?', '¿Me pones una caña?', 'Ahora mismo os lo traigo', '¿Tenéis...?'],
     status: 'estudando',
+    comicImage: '/comics/tapas-es.jpg',
+    comicCaption: 'Terraça de bar em Madri: pedindo cañas e pincho de tortilla',
     examples: [
       {
         id: 'ex-es-v1',
@@ -347,6 +353,8 @@ export const SEED_GRAMMAR_TOPICS: GrammarTopic[] = [
       'Quatro verbos que você ouve em praticamente toda conversa jovem na Espanha. Dominar eles já te faz entender metade das piadas e stories de lá.',
     keyPatterns: ['molar = ser irado/legal', 'flipar = pirar/ficar chocado', 'currar = trabalhar', 'quedar = combinar encontro'],
     status: 'nao_visto',
+    comicImage: '/comics/colegas-es.jpg',
+    comicCaption: 'Praça na Espanha no fim da tarde: combinando rolê com colegas',
     examples: [
       {
         id: 'ex-es-vb1',

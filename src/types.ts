@@ -56,6 +56,8 @@ export interface GrammarTopic {
   explanation: string;
   keyPatterns: string[];
   status: GrammarStatus;
+  comicImage?: string;
+  comicCaption?: string;
   examples: StreetExampleLine[];
   recommendations: MediaRecommendation[];
   isUserCreated?: boolean;

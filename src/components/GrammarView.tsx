@@ -281,21 +281,37 @@ export const GrammarView: React.FC<GrammarViewProps> = ({
           </div>
         </div>
 
-        {/* Street Examples */}
-        {activeTopic.examples.length > 0 && (
+        {/* Street Examples + HQ Illustration */}
+        {(activeTopic.comicImage || activeTopic.examples.length > 0) && (
           <div className="card stack-sm">
             <div className="row-between">
               <h3 className="section-title" style={{ fontSize: 15 }}>
-                Exemplos de rua
+                {activeTopic.comicImage ? 'Cena ilustrada & diálogo' : 'Exemplos de rua'}
               </h3>
-              <button
-                className="btn btn-outline btn-sm"
-                onClick={() => setShowTranslations((v) => !v)}
-              >
-                {showTranslations ? <EyeOff size={13} /> : <Eye size={13} />}{' '}
-                Tradução
-              </button>
+              {activeTopic.examples.length > 0 && (
+                <button
+                  className="btn btn-outline btn-sm"
+                  onClick={() => setShowTranslations((v) => !v)}
+                >
+                  {showTranslations ? <EyeOff size={13} /> : <Eye size={13} />}{' '}
+                  Tradução
+                </button>
+              )}
             </div>
+            {activeTopic.comicImage && (
+              <div className="comic-frame">
+                <img
+                  src={activeTopic.comicImage}
+                  alt={activeTopic.comicCaption || activeTopic.title}
+                  className="comic-img"
+                />
+                {activeTopic.comicCaption && (
+                  <div className="comic-caption">
+                    🎬 {activeTopic.comicCaption}
+                  </div>
+                )}
+              </div>
+            )}
             <div className="chat-list">
               {activeTopic.examples.map((line) => (
                 <div
@@ -633,6 +649,14 @@ export const GrammarView: React.FC<GrammarViewProps> = ({
                 style={{ textAlign: 'left', width: '100%' }}
                 onClick={() => setSelectedId(topic.id)}
               >
+                {topic.comicImage && (
+                  <img
+                    src={topic.comicImage}
+                    alt={topic.title}
+                    className="comic-thumb"
+                    loading="lazy"
+                  />
+                )}
                 <div className="row-between" style={{ marginBottom: 6 }}>
                   <span className={`badge ${st.badgeClass}`}>{st.label}</span>
                   <div className="row-gap" style={{ gap: 6 }}>

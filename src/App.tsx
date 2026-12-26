@@ -107,8 +107,19 @@ function migrateState(raw: Partial<PersistedState> | null): PersistedState {
 
   const savedTopics = Array.isArray(raw.grammarTopics) ? raw.grammarTopics : [];
   const topicIds = new Set(savedTopics.map((t) => t.id));
+  const seedTopicMap = new Map(SEED_GRAMMAR_TOPICS.map((t) => [t.id, t]));
   const mergedGrammarTopics = [
-    ...savedTopics,
+    ...savedTopics.map((t) => {
+      const seed = seedTopicMap.get(t.id);
+      if (seed && !t.comicImage && seed.comicImage) {
+        return {
+          ...t,
+          comicImage: seed.comicImage,
+          comicCaption: seed.comicCaption,
+        };
+      }
+      return t;
+    }),
     ...SEED_GRAMMAR_TOPICS.filter((t) => !topicIds.has(t.id)),
   ];
 
