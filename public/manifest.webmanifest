@@ -1,0 +1,26 @@
+{
+  "name": "RuaLíngua — Idiomas do Cotidiano",
+  "short_name": "RuaLíngua",
+  "description": "Aprenda inglês, espanhol da Espanha e mais idiomas como se fala nas ruas: flashcards, letras de músicas, entrevistas e diálogos.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6fb",
+  "theme_color": "#4f46e5",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
