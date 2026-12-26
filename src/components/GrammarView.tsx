@@ -4,8 +4,6 @@ import {
   BookOpen,
   CheckCircle2,
   ExternalLink,
-  Eye,
-  EyeOff,
   Headphones,
   Layers,
   Map,
@@ -15,9 +13,10 @@ import {
   Printer,
   Trash2,
   Tv,
-  Volume2,
   X,
 } from 'lucide-react';
+import { ComicStrip } from './ComicStrip';
+import { uid } from '../utils/storage';
 import type {
   Flashcard,
   GrammarStatus,
@@ -26,8 +25,6 @@ import type {
   MediaRecommendation,
   MediaType,
 } from '../types';
-import { speakText } from '../utils/speech';
-import { uid } from '../utils/storage';
 import type { QuickCapturePrefill } from './QuickCaptureModal';
 
 interface GrammarViewProps {
@@ -112,7 +109,7 @@ export const GrammarView: React.FC<GrammarViewProps> = ({
       onClearInitialTopic?.();
     }
   }, [initialTopicId, onClearInitialTopic]);
-  const [showTranslations, setShowTranslations] = useState(true);
+
   const [showTopicModal, setShowTopicModal] = useState(false);
   const [showRecModal, setShowRecModal] = useState(false);
 
@@ -281,74 +278,31 @@ export const GrammarView: React.FC<GrammarViewProps> = ({
           </div>
         </div>
 
-        {/* Street Examples + HQ Illustration */}
+        {/* Street Examples + Animated HQ */}
         {(activeTopic.comicImage || activeTopic.examples.length > 0) && (
           <div className="card stack-sm">
-            <div className="row-between">
-              <h3 className="section-title" style={{ fontSize: 15 }}>
-                {activeTopic.comicImage ? 'Cena ilustrada & diálogo' : 'Exemplos de rua'}
-              </h3>
-              {activeTopic.examples.length > 0 && (
-                <button
-                  className="btn btn-outline btn-sm"
-                  onClick={() => setShowTranslations((v) => !v)}
-                >
-                  {showTranslations ? <EyeOff size={13} /> : <Eye size={13} />}{' '}
-                  Tradução
-                </button>
-              )}
-            </div>
-            {activeTopic.comicImage && (
-              <div className="comic-frame">
-                <img
-                  src={activeTopic.comicImage}
-                  alt={activeTopic.comicCaption || activeTopic.title}
-                  className="comic-img"
-                />
-                {activeTopic.comicCaption && (
-                  <div className="comic-caption">
-                    🎬 {activeTopic.comicCaption}
-                  </div>
-                )}
-              </div>
+            <h3 className="section-title" style={{ fontSize: 15 }}>
+              {activeTopic.comicImage ? 'HQ interativa da rua' : 'Exemplos de rua'}
+            </h3>
+            {activeTopic.comicImage ? (
+              <ComicStrip
+                image={activeTopic.comicImage}
+                caption={activeTopic.comicCaption}
+                lines={activeTopic.examples}
+                language={language}
+              />
+            ) : (
+              <ComicStrip
+                image={
+                  language.id === 'es-ES'
+                    ? '/comics/colegas-es.jpg'
+                    : '/comics/subway-en.jpg'
+                }
+                caption="Cena de apoio da rua"
+                lines={activeTopic.examples}
+                language={language}
+              />
             )}
-            <div className="chat-list">
-              {activeTopic.examples.map((line) => (
-                <div
-                  key={line.id}
-                  className={`chat-bubble-row ${line.role === 'B' ? 'right' : ''}`}
-                >
-                  <div className="chat-speaker">
-                    <span>{line.speaker}</span>
-                    <button
-                      className="btn btn-ghost btn-icon"
-                      style={{ width: 24, height: 24 }}
-                      onClick={() => speakText(line.text, language.voiceCode, 0.92)}
-                    >
-                      <Volume2 size={13} />
-                    </button>
-                  </div>
-                  <div className="chat-bubble">
-                    <div style={{ fontWeight: 600 }}>{line.text}</div>
-                    {showTranslations && (
-                      <div className="chat-translation">{line.translation}</div>
-                    )}
-                    {line.note && (
-                      <div
-                        style={{
-                          fontSize: 11.5,
-                          color: language.accentColor,
-                          marginTop: 5,
-                          fontWeight: 600,
-                        }}
-                      >
-                        💡 {line.note}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         )}
 

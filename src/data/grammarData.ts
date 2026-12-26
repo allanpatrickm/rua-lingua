@@ -59,6 +59,8 @@ export const SEED_GRAMMAR_TOPICS: GrammarTopic[] = [
       'No cotidiano, nativos preferem combinações curtas de verbo + preposição em vez de verbos formais latinos ("solve" → "figure out", "relax" → "chill out").',
     keyPatterns: ['figure out = resolver', 'hang out = sair/ficar junto', 'sleep in = dormir até tarde', 'grab = pegar rápido'],
     status: 'nao_visto',
+    comicImage: '/comics/subway-en.jpg',
+    comicCaption: 'Saindo do metrô e combinando algo rápido pra comer',
     examples: [
       {
         id: 'ex-en-p1',
@@ -103,6 +105,8 @@ export const SEED_GRAMMAR_TOPICS: GrammarTopic[] = [
       'Muletilhas dão tempo para pensar e deixam sua fala humana em vez de robótica. Usar duas ou três no lugar certo já muda completamente o sotaque.',
     keyPatterns: ['Honestly?', 'You know...', 'Like, ...', "I'm down!", 'No worries'],
     status: 'nao_visto',
+    comicImage: '/comics/talkshow-en.jpg',
+    comicCaption: 'Sofá de talk show: muletilhas e respostas espontâneas',
     examples: [
       {
         id: 'ex-en-f1',
@@ -140,6 +144,8 @@ export const SEED_GRAMMAR_TOPICS: GrammarTopic[] = [
       'Nos EUA é muito comum ouvir Simple Past onde o livro pede Present Perfect ("Did you eat yet?" em vez de "Have you eaten yet?"). Entender os dois te destrava nas duas regiões.',
     keyPatterns: ['Did you eat yet? (US)', 'Have you eaten? (UK)', "I've been meaning to..."],
     status: 'nao_visto',
+    comicImage: '/comics/cafe-en.jpg',
+    comicCaption: 'Conversa casual no café: passado simples vs present perfect',
     examples: [
       {
         id: 'ex-en-t1',
@@ -230,6 +236,8 @@ export const SEED_GRAMMAR_TOPICS: GrammarTopic[] = [
       'Na gramática formal cada tempo exige uma tag diferente. Na rua, os nativos simplificam muito com "right?" (EUA) e "innit?" (Londres).',
     keyPatterns: ['..., right?', '..., isn’t it?', '..., innit? (UK)', 'Makes sense?'],
     status: 'nao_visto',
+    comicImage: '/comics/talkshow-en.jpg',
+    comicCaption: 'Entrevista rápida: confirmações curtas no fim da frase',
     examples: [
       {
         id: 'ex-en-tg1',
@@ -267,6 +275,8 @@ export const SEED_GRAMMAR_TOPICS: GrammarTopic[] = [
       'Saber os pares mais comuns evita confusão quando você alterna entre séries americanas, podcasts britânicos e viagens.',
     keyPatterns: ['subway / tube', 'to go / takeaway', 'line / queue', 'restroom / loo'],
     status: 'nao_visto',
+    comicImage: '/comics/talkshow-en.jpg',
+    comicCaption: 'Atores britânicos e americanos comparando gírias do dia a dia',
     examples: [
       {
         id: 'ex-en-uu1',
@@ -399,6 +409,8 @@ export const SEED_GRAMMAR_TOPICS: GrammarTopic[] = [
       'Os espanhóis usam essas palavras curtas para começar, suavizar e confirmar quase qualquer frase. "Vale" é praticamente obrigatório!',
     keyPatterns: ['A ver... = Olha...', 'O sea = Tipo / ou seja', '¿Vale? = Beleza?', 'Bueno... = Bom...'],
     status: 'nao_visto',
+    comicImage: '/comics/radio-es.jpg',
+    comicCaption: 'Estúdio de podcast em Madri: muletilhas que dão ritmo à fala',
     examples: [
       {
         id: 'ex-es-f1',
@@ -436,6 +448,8 @@ export const SEED_GRAMMAR_TOPICS: GrammarTopic[] = [
       'Diferente de muitos países da América Latina, na Espanha usa-se MUITO o tempo composto ("he ido", "hemos quedado") para tudo que aconteceu hoje, nesta semana ou neste mês.',
     keyPatterns: ['Hoy he comido...', 'Esta semana he quedado...', '¿Has visto eso?'],
     status: 'nao_visto',
+    comicImage: '/comics/radio-es.jpg',
+    comicCaption: 'Contando o que rolou hoje na Espanha com pretérito perfecto',
     examples: [
       {
         id: 'ex-es-pf1',
@@ -473,6 +487,8 @@ export const SEED_GRAMMAR_TOPICS: GrammarTopic[] = [
       'Frases curtas que não fazem sentido ao pé da letra, mas traduzem exatamente o humor e o jeito caloroso das ruas espanholas.',
     keyPatterns: ['Estoy sin blanca', 'No te rayes', 'Pasarlo pipa', '¡Venga, va!', 'Me da igual'],
     status: 'nao_visto',
+    comicImage: '/comics/colegas-es.jpg',
+    comicCaption: 'Roda de amigos: expressões idiomáticas e bom humor',
     examples: [
       {
         id: 'ex-es-id1',
@@ -510,6 +526,8 @@ export const SEED_GRAMMAR_TOPICS: GrammarTopic[] = [
       'Na Espanha, usar diminutivos deixa pedidos, avisos e convites bem mais amigáveis e próximos — exatamente como o "-inho" no Brasil.',
     keyPatterns: ['un cafelito', 'en un ratito', 'una cervecita', 'un momentito'],
     status: 'nao_visto',
+    comicImage: '/comics/mercado-es.jpg',
+    comicCaption: 'Padaria na Espanha de manhã: pedindo um cafelito com carinho',
     examples: [
       {
         id: 'ex-es-dm1',
@@ -547,6 +565,8 @@ export const SEED_GRAMMAR_TOPICS: GrammarTopic[] = [
       'Dois verbos simples que resolvem dezenas de situações emocionais e reações rápidas nas ruas da Espanha.',
     keyPatterns: ['me da igual', 'me da pereza = tô com preguiça', 'está buenísimo', 'estoy fatal'],
     status: 'nao_visto',
+    comicImage: '/comics/mercado-es.jpg',
+    comicCaption: 'Café e conversa rápida: reações com "dar" e "estar"',
     examples: [
       {
         id: 'ex-es-de1',

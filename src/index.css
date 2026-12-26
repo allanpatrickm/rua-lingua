@@ -1106,3 +1106,161 @@ select option {
   margin-bottom: 10px;
   display: block;
 }
+
+/* Animated HQ Stage & Speech Bubbles */
+.comic-stage {
+  position: relative;
+}
+
+.comic-stage.is-playing .comic-img {
+  animation: kenBurns 8s ease-in-out infinite alternate;
+}
+
+.comic-bubble-overlay {
+  position: absolute;
+  top: 10px;
+  max-width: 78%;
+  background: #ffffff;
+  color: #111827;
+  border: 2px solid #111827;
+  border-radius: 16px;
+  padding: 9px 12px;
+  box-shadow: 3px 3px 0 rgba(17, 24, 39, 0.85);
+  cursor: pointer;
+  animation: bubblePop 0.36s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+  z-index: 4;
+}
+
+.comic-bubble-overlay.bubble-left {
+  left: 10px;
+}
+
+.comic-bubble-overlay.bubble-right {
+  right: 10px;
+}
+
+.comic-bubble-overlay::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  border-right: 2px solid #111827;
+  border-bottom: 2px solid #111827;
+  transform: rotate(45deg);
+}
+
+.comic-bubble-overlay.bubble-left::after {
+  left: 18px;
+}
+
+.comic-bubble-overlay.bubble-right::after {
+  right: 18px;
+}
+
+.comic-bubble-speaker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.comic-bubble-text {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #111827;
+}
+
+.comic-bubble-tr {
+  font-size: 11px;
+  color: #4b5563;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(17, 24, 39, 0.2);
+}
+
+.comic-list-bubble {
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.comic-list-bubble.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.reveal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px dashed var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.reveal-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@keyframes bubblePop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-fade-up {
+  animation: fadeUp 0.32s ease both;
+}
+
+/* Make the floating FAB subtly breathe on mobile */
+@keyframes fabPop {
+  0% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.fab-btn {
+  animation: fabPop 0.3s ease;
+}
